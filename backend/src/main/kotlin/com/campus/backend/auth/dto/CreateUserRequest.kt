@@ -1,6 +1,5 @@
 package com.campus.backend.auth.dto
 
-import jakarta.persistence.Column
 import jakarta.validation.constraints.Email
 import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.NotNull
@@ -9,9 +8,7 @@ import jakarta.validation.constraints.Size
 data class CreateUserRequest(
     @field:Size(
         message = "Usercode is of invalid size", max = 10, min = 10
-    ) @field:NotBlank(message = "Usercode cannot be blank") @Column(
-        name = "usercode", nullable = false, unique = true, length = 10
-    ) var usercode: String,
+    ) @field:NotBlank(message = "Usercode cannot be blank") var usercode: String,
 
     @field:Size(
         message = "Full Name is of invalid size",
