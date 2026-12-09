@@ -28,20 +28,24 @@ class UserService(
 ) {
     @RepositoryCode
     fun findByUserCode(usercode: String): UserData {
-        return userRepository.findByUsercode(usercode)
+        val data = userRepository.findByUsercodeIgnoreCase(usercode)
             ?: throw UserNotFoundException(message = "User $usercode not found")
+        if (data.securityRole == SecurityRole.SUPERADMIN) throw UserNotFoundException(message = "User $usercode not found")
+
+        return data
     }
 
     @RepositoryCode
     fun findByName(username: String): List<UserData> {
         return userRepository.findAllByFullNameStartingWithIgnoreCase(username)
+            .filter { it.securityRole != SecurityRole.SUPERADMIN }
     }
 
     @IsUser
     @RepositoryCode
     @Transactional
     fun createUser(req: CreateUserRequest): UserData {
-        if (userRepository.existsByUsercode(req.usercode)) throw UserAlreadyExistsException("User ${req.usercode} already exists")
+        if (userRepository.existsByUsercodeIgnoreCase(req.usercode)) throw UserAlreadyExistsException("User ${req.usercode} already exists")
 
         val emailRegNo = req.email.substringBefore('@').substringAfterLast('.')
 
@@ -100,6 +104,8 @@ class UserService(
         return userRepository.save(existing)
     }
 
+    @RepositoryCode
+    @Transactional
     fun updateUserLogin(usercode: String, time: LocalDateTime) {
         val exising = findByUserCode(usercode)
         exising.lastLoginAt = time
@@ -111,7 +117,7 @@ class UserService(
     @RepositoryCode
     @Transactional
     fun createAdmin(req: CreateAdminRequest): UserData {
-        if (userRepository.existsByUsercode(req.usercode)) {
+        if (userRepository.existsByUsercodeIgnoreCase(req.usercode)) {
             throw UserAlreadyExistsException("Admin ${req.usercode} already exists.")
         }
 
