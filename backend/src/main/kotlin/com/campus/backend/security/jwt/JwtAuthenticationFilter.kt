@@ -1,5 +1,6 @@
 package com.campus.backend.security.jwt
 
+import com.campus.backend.common.MyLogger
 import com.campus.backend.security.enums.SecurityRole
 import com.campus.backend.security.model.AuthenticatedUser
 import jakarta.servlet.FilterChain
@@ -67,9 +68,11 @@ class JwtAuthenticationFilter(
             }
         } catch (ex: Exception) {
             // Malformed token or token verification failures safely clean context
+            // Logs errors like malformed tokens
+            MyLogger.get<JwtAuthenticationFilter>()
+                .printError("JWT Exception\nCause: ${ex.cause}\nMessage: ${ex.message}")
             SecurityContextHolder.clearContext()
         }
-
         filterChain.doFilter(request, response)
     }
 }
