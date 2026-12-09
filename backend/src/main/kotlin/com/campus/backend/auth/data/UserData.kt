@@ -30,7 +30,9 @@ class UserData(
         name = "full_name", nullable = false, length = 100
     ) var fullName: String,
 
-    @field:Email(message = "Invalid Email provided") @field:NotNull("Email cannot be null") @field:NotBlank(message = "Email cannot be blank") @Column(
+    @field:Email(message = "Invalid Email provided") @field:NotNull(message = "Email cannot be null") @field:NotBlank(
+        message = "Email cannot be blank"
+    ) @Column(
         name = "email", nullable = false, unique = true
     ) var email: String,
 
