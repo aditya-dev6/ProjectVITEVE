@@ -18,6 +18,7 @@ import com.campus.backend.security.enums.SecurityRole
 import org.springframework.security.crypto.password.PasswordEncoder
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
+import java.time.LocalDateTime
 
 @Transactional(readOnly = true)
 @Service
@@ -97,6 +98,13 @@ class UserService(
         req.fullName?.let { existing.fullName = it }
 
         return userRepository.save(existing)
+    }
+
+    fun updateUserLogin(usercode: String, time: LocalDateTime) {
+        val exising = findByUserCode(usercode)
+        exising.lastLoginAt = time
+
+        userRepository.save(exising)
     }
 
     @IsSuperAdmin
