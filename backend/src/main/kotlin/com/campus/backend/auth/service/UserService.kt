@@ -86,7 +86,7 @@ class UserService(
                 throw EmailInvalidException("Wrong email domain entered")
             }
 
-            if (!emailRegNo.equals(req.usercode, ignoreCase = true)) {
+            if (!emailRegNo.equals(req.usercode ?: existing.usercode, ignoreCase = true)) {
                 throw RegNoAndUsercodeMismatchException(
                     "Usercode and Registration number mismatch"
                 )
@@ -151,7 +151,10 @@ class UserService(
                 )
             ) throw EmailInvalidException("Wrong email domain entered")
 
-            if (!emailRegNo.equals(req.usercode, ignoreCase = true)) throw RegNoAndUsercodeMismatchException(
+            if (!emailRegNo.equals(
+                    req.usercode ?: existing.usercode, ignoreCase = true
+                )
+            ) throw RegNoAndUsercodeMismatchException(
                 "Usercode and Registration number mismatch"
             )
 
