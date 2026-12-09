@@ -4,6 +4,8 @@ import com.campus.backend.auth.dto.*
 import com.campus.backend.auth.mapper.toResponse
 import com.campus.backend.auth.service.UserService
 import jakarta.validation.Valid
+import jakarta.validation.constraints.NotBlank
+import jakarta.validation.constraints.Size
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.validation.annotation.Validated
@@ -31,21 +33,14 @@ class UserController(
     // Search users by name
     @GetMapping("/search")
     fun findByName(
-        @RequestParam name: String
+        @RequestParam @NotBlank
+        @Size(max = 100) name: String
     ): ResponseEntity<List<UserResponse>> {
 
         return ResponseEntity.ok(
             userService.findByName(name).map { it.toResponse() }
         )
     }
-
-//  TODO: Forgot Password Feature
-//    @GetMapping("/forgot", params = ["usercode"])
-//    fun forgotPassword(
-//        @RequestParam usercode: String
-//    ): ResponseEntity<List<UserResponse>> {
-//        return ResponseEntity.ok(passwordService.forgotPassword(usercode))
-//    }
 
     // Create a normal user
     @PostMapping
