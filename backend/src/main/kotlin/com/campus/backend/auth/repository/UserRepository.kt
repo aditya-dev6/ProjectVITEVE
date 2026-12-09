@@ -5,11 +5,11 @@ import com.campus.backend.security.enums.SecurityRole
 import org.springframework.data.jpa.repository.JpaRepository
 
 interface UserRepository : JpaRepository<UserData, Long> {
-    fun findByUsercode(username: String): UserData?
+    fun findByUsercode(usercode: String): UserData?
 
-    fun existsByUsercode(username: String): Boolean
+    fun existsByUsercode(usercode: String): Boolean
 
-    fun existsByUsercodeAndIdNot(username: String, id: Long): Boolean
+    fun existsByUsercodeAndIdNot(usercode: String, id: Long): Boolean
 
     fun existsBySecurityRole(superadmin: SecurityRole): Boolean
 
