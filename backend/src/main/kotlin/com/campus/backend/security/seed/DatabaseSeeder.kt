@@ -19,7 +19,7 @@ class DatabaseSeeder(
         // Check if a Superadmin already exists to avoid duplicate entries
         if (!userRepository.existsBySecurityRole(SecurityRole.SUPERADMIN)) {
             val superAdmin = UserData(
-                usercode = "SUPERADMIN01",
+                usercode = "SUPERADMIN",
 //                displayName = "System Root Owner",
                 securityRole = SecurityRole.SUPERADMIN,
                 // Encrypt the default initial password securely
