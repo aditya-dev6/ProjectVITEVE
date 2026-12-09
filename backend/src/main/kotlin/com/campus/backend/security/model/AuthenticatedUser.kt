@@ -16,10 +16,10 @@ class AuthenticatedUser(
 ) : UserDetails {
 
     // Builds a principal from pre-mapped JWT values
-    constructor(userId: Long, userCode: String, displayName: String, securityRole: SecurityRole) : this(
+    constructor(userId: Long, userCode: String, fullName: String, securityRole: SecurityRole) : this(
         userId = userId,
         userCode = userCode,
-        fullName = displayName,
+        fullName = fullName,
         securityRole = securityRole,
         passwordHash = null,
     )

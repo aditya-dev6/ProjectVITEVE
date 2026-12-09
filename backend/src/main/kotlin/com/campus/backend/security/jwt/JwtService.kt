@@ -43,7 +43,7 @@ class JwtService(
         return claims.subject.toLong()
     }
 
-    fun extractCode(claims: Claims): String {
+    fun extractUserCode(claims: Claims): String {
         return claims.get("usercode", String::class.java)
     }
 
