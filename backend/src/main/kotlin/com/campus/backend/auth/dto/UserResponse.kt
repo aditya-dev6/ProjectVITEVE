@@ -8,6 +8,7 @@ data class UserResponse(
     val usercode: String,
     val fullname: String,
     val role: String,
+    val email: String,
     val createdAt: LocalDateTime,
     val updatedAt: LocalDateTime,
 )
