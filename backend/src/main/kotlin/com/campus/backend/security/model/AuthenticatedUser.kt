@@ -5,10 +5,12 @@ import org.springframework.security.core.GrantedAuthority
 import org.springframework.security.core.authority.SimpleGrantedAuthority
 import org.springframework.security.core.userdetails.UserDetails
 
+// Represents Currently Authenticated User withing Spring Security Context
+// Implements UserDetails class for Spring authorization and authentication checks
 class AuthenticatedUser(
     val userId: Long,
     val userCode: String,
-    val displayName: String,
+    val fullName: String,
     val securityRole: SecurityRole,
     private val passwordHash: String? = null,    // Set null for stateless context
 ) : UserDetails {
@@ -17,7 +19,7 @@ class AuthenticatedUser(
     constructor(userId: Long, userCode: String, displayName: String, securityRole: SecurityRole) : this(
         userId = userId,
         userCode = userCode,
-        displayName = displayName,
+        fullName = displayName,
         securityRole = securityRole,
         passwordHash = null,
     )
