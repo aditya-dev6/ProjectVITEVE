@@ -18,9 +18,9 @@ class UserData(
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY) var id: Long? = null,
 
     @field:Size(
-        message = "Usercode is of invalid size", max = 20, min = 8
+        message = "Usercode is of invalid size", max = 10, min = 10
     ) @field:NotBlank(message = "Usercode cannot be blank") @Column(
-        name = "usercode", nullable = false, unique = true, length = 20
+        name = "usercode", nullable = false, unique = true, length = 10
     ) var usercode: String,
 
     @field:Size(
