@@ -1,7 +1,7 @@
 import {useCallback, useEffect, useState} from 'react';
 
-import {Link, useNavigate} from 'react-router-dom';
-import {ArrowLeft, Calendar, Pencil, Plus, RefreshCw, Search, Shield, Trash2, Users,} from 'lucide-react';
+import {Link} from 'react-router-dom';
+import {ArrowLeft, Pencil, Search, Shield, Trash2, Users,} from 'lucide-react';
 import axios from 'axios';
 import {usersApi} from '../api/users.api';
 import {eventsApi} from '../api/events.api';
@@ -18,7 +18,6 @@ type Tab = 'users' | 'admins' | 'events';
 export default function AdminDashboard() {
     const {user, isSuperAdmin, logout} = useAuth();
     const [activeTab, setActiveTab] = useState<Tab>('users');
-    const navigate = useNavigate()
 
     const [editingUser, setEditingUser] = useState<UserResponse | null>(null);
     const [editingEvent, setEditingEvent] = useState<EventResponse | null>(null);
@@ -65,17 +64,26 @@ export default function AdminDashboard() {
         }
     }, []);
 
+    const loadDashboardSummary = useCallback(async () => {
+        try {
+            const [usersList, adminsList, eventsList] = await Promise.all([usersApi.findAllUsers(), usersApi.findAllAdmins(), eventsApi.getAllForAdmin(),]);
+
+            setStudents(usersList.filter((u) => u.role === 'USER'));
+            setAdmins(adminsList);
+            setEvents(eventsList);
+        } catch (err) {
+            setError(extractError(err, 'Failed to load dashboard summary.'));
+        }
+    }, []);
+
+    useEffect(() => {
+        loadDashboardSummary().then(() => {
+        });
+    }, [loadDashboardSummary]);
+
     useEffect(() => {
         loadTabData(activeTab, activeTab === 'users' ? searchName : '');
     }, [activeTab, loadTabData]);
-
-    const handleRefresh = () => {
-        loadTabData(activeTab, activeTab === 'users' ? searchName : '');
-    };
-
-    useEffect(() => {
-        loadTabData(activeTab, searchName);
-    }, [activeTab]);
 
     const handleSearchSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -133,7 +141,7 @@ export default function AdminDashboard() {
                 <div className="flex items-center gap-3">
                     <Link
                         to="/events"
-                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-zinc-200 hover:text-zinc-900 transition"
+                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-zinc-400 hover:text-white transition"
                     >
                         <ArrowLeft className="w-4 h-4"/>
                         Events Feed
@@ -152,7 +160,7 @@ export default function AdminDashboard() {
                     <button
                         type="button"
                         onClick={logout}
-                        className="rounded-xl border border-zinc-200 px-3 py-1.5 text-xs sm:text-sm font-medium text-zinc-200 hover:bg-zinc-100 transition cursor-pointer"
+                        className="rounded-xl border border-zinc-200 px-3 py-1.5 text-xs sm:text-sm font-medium text-zinc-200 hover:bg-zinc-600 transition cursor-pointer"
                     >
                         Sign Out
                     </button>
@@ -196,47 +204,7 @@ export default function AdminDashboard() {
                         <Shield className="w-4 h-4"/>
                         Admins
                     </button>
-                    <button
-                        type="button"
-                        onClick={() => setActiveTab('events')}
-                        className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer ${activeTab === 'events' ? 'bg-white text-zinc-900 shadow-2xs' : 'text-zinc-600 hover:text-zinc-900'}`}
-                    >
-                        <Calendar className="w-4 h-4"/>
-                        Events
-                    </button>
                 </div>
-
-                <div className="gap-2 flex">
-                    <button
-                        type="button"
-                        onClick={handleRefresh}
-                        disabled={loading}
-                        className="inline-flex items-center gap-2 rounded-xl border border-zinc-700
-               bg-zinc-900 px-3.5 py-2 text-xs sm:text-sm font-medium
-               text-zinc-300 hover:bg-zinc-800 hover:text-white
-               disabled:opacity-50 transition"
-                    >
-                        <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`}/>
-                        Refresh
-                    </button>
-
-                    {activeTab === 'admins' && isSuperAdmin && (<button
-                        type="button"
-                        onClick={() => setAdminModalOpen(true)}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-zinc-900 text-white px-3.5 py-2 text-xs sm:text-sm font-medium hover:bg-zinc-800 transition cursor-pointer self-start sm:self-auto"
-                    >
-                        <Plus className="w-4 h-4"/>
-                        New Admin
-                    </button>)}
-
-                    {activeTab === 'events' && (<button
-                        type="button"
-                        onClick={() => setEventModalOpen(true)}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-zinc-900 text-white px-3.5 py-2 text-xs sm:text-sm font-medium hover:bg-zinc-800 transition cursor-pointer self-start sm:self-auto"
-                    >
-                        <Plus className="w-4 h-4"/>
-                        New Event
-                    </button>)}</div>
             </div>
 
             {/* Name Search Bar on Users Tab */}
@@ -350,16 +318,7 @@ export default function AdminDashboard() {
                         </tr>)))}
                         </tbody>
                     </table>
-                </div>) : (<div>
-                    <button
-                        type="button"
-                        onClick={() => navigate('/events')}
-                        className="rounded-lg border border-zinc-600 px-3 py-1.5
-                       text-xs font-medium text-zinc-800
-                       hover:bg-zinc-800 hover:text-white transition"
-                    >Go to Event Section
-                    </button>
-                </div>)}
+                </div>) : (<></>)}
             </div>
         </main>
 
