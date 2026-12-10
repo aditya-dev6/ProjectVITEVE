@@ -17,7 +17,6 @@ import java.time.LocalDate
 @Transactional(readOnly = true)
 @Service
 class EventService(private val eventRepository: EventRepository) {
-
     @RepositoryCode
     fun findById(id: Long): EventData {
         return eventRepository.findById(id).orElseThrow {
@@ -66,7 +65,8 @@ class EventService(private val eventRepository: EventRepository) {
             startAt = req.startAt,
             endAt = req.endAt,
             totalCapacity = req.totalCapacity,
-            status = req.status.toEnumOrThrow()
+            status = req.status.toEnumOrThrow(),
+            registrationDeadline = req.registrationDeadline
         )
 
         return eventRepository.save(event)
