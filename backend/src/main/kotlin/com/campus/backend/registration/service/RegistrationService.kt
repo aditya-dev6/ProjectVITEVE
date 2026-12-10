@@ -43,13 +43,16 @@ class RegistrationService(
         return registrationRepository.findByUserAndEvent(user, event)
     }
 
+    @Transactional
     fun deleteRegistration(userCode: String, eventId: Long) {
+        print("\nRegistrationService: Deleted registration\n")
         registrationRepository.delete(
             findByUserAndEvent(
                 userService.findByUserCode(userCode),
                 eventService.findById(eventId)
             )
         )
+        print("\nRegistrationService: Deleted registration\n")
     }
 
     fun findAllRegisteredEvents(userCode: String): List<RegistrationData> {

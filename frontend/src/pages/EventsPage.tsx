@@ -1,18 +1,5 @@
 import {useCallback, useEffect, useMemo, useState} from 'react';
-import {
-    Calendar,
-    Check,
-    Clock,
-    Edit2,
-    IndianRupee,
-    MapPin,
-    Plus,
-    RefreshCw,
-    Search,
-    Trash2,
-    Users,
-    X
-} from 'lucide-react';
+import {Calendar, Check, Clock, Edit2, MapPin, Plus, RefreshCw, Search, Trash2, Users, X} from 'lucide-react';
 import axios from 'axios';
 
 import {eventsApi} from '../api/events.api';
@@ -76,6 +63,7 @@ const extractError = (err: unknown, fallback: string) => {
 export default function EventsPage() {
     const {user, isAdmin, logout} = useAuth();
     const navigate = useNavigate()
+
     const [registrationCounts, setRegistrationCounts] = useState<Record<number, number | null>>({});
 
     const [events, setEvents] = useState<EventResponse[]>([]);
@@ -521,58 +509,40 @@ export default function EventsPage() {
                                 <Clock size={15} className="shrink-0 text-zinc-400"/>
                                 Deadline: {formatEventDateTime(event.registrationDeadline)}
                             </div>
-                            <div className="border-t border-zinc-800 pt-4 space-y-3">
+                            <div className="border-t border-zinc-200 pt-4 space-y-3">
 
                                 <div className="flex justify-between items-center text-xs">
-        <span className="flex items-center gap-2 text-zinc-400">
+        <span className="flex items-center gap-2 text-zinc-500">
             <Users size={14}/>
             Total Capacity
         </span>
-
-                                    <span className="font-semibold text-zinc-200">
+                                    <span className="font-semibold text-zinc-900">
             {event.totalCapacity} seats
         </span>
                                 </div>
 
                                 <div className="flex justify-between items-center text-xs">
-        <span className="text-zinc-400">
-            Registered
-        </span>
-
-                                    <span className="font-semibold text-zinc-200">
-            {registeredCount == null ? 'Unavailable' : registeredCount}
-        </span>
+                                    <span className="text-zinc-500">Registered</span>
+                                    <span className="font-semibold text-zinc-900">
+                                        {registeredCount ?? 'Not available'}
+                                    </span>
                                 </div>
 
                                 <div className="flex justify-between items-center text-xs">
-        <span className="text-zinc-400">
-            Available Seats
-        </span>
+                                    <span className="text-zinc-500">Available Seats</span>
 
-                                    <span
-                                        className={`font-semibold ${availableSeats === null ? 'text-zinc-400' : availableSeats === 0 ? 'text-red-400' : availableSeats <= 10 ? 'text-amber-400' : 'text-emerald-400'}`}>
-            {availableSeats === null ? 'Unavailable' : availableSeats === 0 ? 'Full' : availableSeats}
-        </span>
+                                    <span className="font-semibold text-zinc-900">
+                                        {availableSeats === null ? 'Not available' : availableSeats === 0 ? 'Full' : availableSeats}
+                                    </span>
                                 </div>
 
-                                {registeredCount !== null && registeredCount !== undefined && (
-                                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
+                                {registeredCount != null && (
+                                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-zinc-100">
                                         <div
                                             className="h-full rounded-full bg-emerald-500 transition-all"
                                             style={{width: `${occupancy}%`}}
                                         />
                                     </div>)}
-
-                                <div className="flex justify-between items-center pt-2 border-t border-zinc-800">
-        <span className="text-xs text-zinc-400">
-            Entry Fee
-        </span>
-
-                                    <span className="flex items-center gap-1 font-semibold text-zinc-200">
-            <IndianRupee size={13}/>
-                                        {event.entryFees === 0 ? 'Free' : event.entryFees}
-        </span>
-                                </div>
                             </div>
                         </div>
 
@@ -618,11 +588,11 @@ export default function EventsPage() {
                                     Cancel
                                 </button>
                             </div>) : (<button
-                                disabled={isBusy || deadlinePassed || isFull || availableSeats === null}
+                                disabled={isBusy || deadlinePassed || isFull}
                                 onClick={() => handleRegister(event.id)}
-                                className="w-full rounded-xl bg-zinc-100 py-3 text-sm font-semibold text-black hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed"
+                                className="w-full rounded-xl bg-zinc-900 py-3 text-sm font-semibold text-white hover:bg-zinc-700 disabled:opacity-40 disabled:cursor-not-allowed"
                             >
-                                {isFull ? 'Event Full' : deadlinePassed ? 'Registration Closed' : availableSeats === null ? 'Seats Unavailable' : isBusy ? 'Registering...' : 'Register Now'}
+                                {isBusy ? 'Registering...' : isFull ? 'Event Full' : deadlinePassed ? 'Registration Closed' : 'Register Now'}
                             </button>)))}
                         </div>
                     </article>);

@@ -147,7 +147,7 @@ export default function AdminDashboard() {
                 <div className="flex items-center gap-2.5">
                     {user && (<span
                         className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-zinc-100 text-zinc-700">
-                                {user.usercode} · {user.role}
+                                {user.usercode.toUpperCase()} · {user.role}
                             </span>)}
                     <button
                         type="button"
@@ -353,7 +353,7 @@ export default function AdminDashboard() {
                 </div>) : (<div>
                     <button
                         type="button"
-                        onClick={() => navigate('/admin')}
+                        onClick={() => navigate('/events')}
                         className="rounded-lg border border-zinc-600 px-3 py-1.5
                        text-xs font-medium text-zinc-800
                        hover:bg-zinc-800 hover:text-white transition"

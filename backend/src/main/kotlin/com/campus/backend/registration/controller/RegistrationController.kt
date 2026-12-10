@@ -14,7 +14,6 @@ import com.campus.backend.registration.exceptions.RegistrationFullException
 import com.campus.backend.registration.exceptions.RegistrationNotOpenException
 import com.campus.backend.registration.repository.RegistrationRepository
 import com.campus.backend.registration.service.RegistrationService
-import com.campus.backend.security.enums.IsAdmin
 import jakarta.validation.Valid
 import org.springframework.dao.DataIntegrityViolationException
 import org.springframework.http.HttpStatus
@@ -34,8 +33,6 @@ class RegistrationController(
     private val registrationService: RegistrationService,
     private val userService: UserService
 ) {
-
-    @IsAdmin
     @GetMapping("/all")
     fun findRegistrationsForEvent(@RequestParam eventId: Long): ResponseEntity<List<RegistrationResponse>> {
         return ResponseEntity.ok(registrationService.getRegistrationsByEvent(eventId))
@@ -86,7 +83,7 @@ class RegistrationController(
                     registeredAt = saved.registeredAt
                 )
             )
-        } catch (ex: DataIntegrityViolationException) {
+        } catch (_: DataIntegrityViolationException) {
             throw ResponseStatusException(HttpStatus.CONFLICT, "Duplicate registration or invalid reference")
         }
     }

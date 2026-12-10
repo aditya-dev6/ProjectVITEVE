@@ -3,7 +3,9 @@ import type {EventResponse} from '../types_dto/event';
 import type {CreateEventRegistrationRequest, EventRegistrationResponse,} from '../types_dto/event_registration.ts';
 
 export const registrationsApi = {
-    findRegistrationsForEvent: async (eventId: number): Promise<EventRegistrationResponse[]> => {
+    findRegistrationsForEvent: async (
+        eventId: number
+    ): Promise<EventRegistrationResponse[]> => {
         const res = await apiClient.get<EventRegistrationResponse[]>(
             '/registrations/all',
             {params: {eventId}}
@@ -35,5 +37,6 @@ export const registrationsApi = {
         await apiClient.delete('/registrations', {
             params: {userCode, eventId},
         });
+        return;
     },
 };
