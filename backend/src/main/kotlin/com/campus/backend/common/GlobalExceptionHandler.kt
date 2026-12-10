@@ -5,6 +5,8 @@ import org.springframework.dao.DataIntegrityViolationException
 import org.springframework.http.HttpStatus
 import org.springframework.http.ProblemDetail
 import org.springframework.http.converter.HttpMessageNotReadableException
+import org.springframework.security.authorization.AuthorizationDeniedException
+import org.springframework.web.HttpRequestMethodNotSupportedException
 import org.springframework.web.bind.MethodArgumentNotValidException
 import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.RestControllerAdvice
@@ -72,13 +74,23 @@ class GlobalExceptionHandler {
     // Handles application-defined HTTP exceptions
     @ExceptionHandler(ResponseStatusException::class)
     fun handleResponseStatus(ex: ResponseStatusException): ProblemDetail {
-
         return ProblemDetail.forStatusAndDetail(
             ex.statusCode,
             ex.reason ?: "Request failed"
         ).apply {
             title = ex.statusCode.toString()
         }
+    }
+
+    @ExceptionHandler(HttpRequestMethodNotSupportedException::class)
+    fun handleMethodNotSupported(
+        ex: HttpRequestMethodNotSupportedException
+    ): ProblemDetail {
+
+        return buildProblemDetail(
+            HttpStatus.METHOD_NOT_ALLOWED,
+            "HTTP method '${ex.method}' is not supported for this endpoint"
+        )
     }
 
     // Handles database constraint violations
@@ -104,6 +116,17 @@ class GlobalExceptionHandler {
         return buildProblemDetail(
             HttpStatus.NOT_FOUND,
             "Requested file could not be found"
+        )
+    }
+
+    // Handles missing files
+    @ExceptionHandler(AuthorizationDeniedException::class)
+    fun handleAuthorizationDenied(ex: AuthorizationDeniedException): ProblemDetail {
+        myLogger.printError(ex.stackTraceToString())
+
+        return buildProblemDetail(
+            HttpStatus.FORBIDDEN,
+            "You don't have enough permission."
         )
     }
 

@@ -18,6 +18,15 @@ import org.springframework.web.bind.annotation.*
 class UserController(
     private val userService: UserService
 ) {
+    @GetMapping("/user/all")
+    fun findAllUsers(): ResponseEntity<List<UserResponse>> {
+        return ResponseEntity.ok(userService.findAllUsers().map { it.toResponse() })
+    }
+
+    @GetMapping("/admin/all")
+    fun findAllAdmins(): ResponseEntity<List<UserResponse>> {
+        return ResponseEntity.ok(userService.findAllAdmins().map { it.toResponse() })
+    }
 
     // Find user by usercode
     @GetMapping("/{usercode}")
@@ -55,9 +64,21 @@ class UserController(
             .body(user.toResponse())
     }
 
-    // Update a normal user
-    @PutMapping("/{usercode}")
+    // Update own
+    @PatchMapping("/{usercode}")
     fun updateUser(
+        @PathVariable usercode: String,
+        @Valid @RequestBody req: UpdateUserRequest
+    ): ResponseEntity<UserResponse> {
+
+        return ResponseEntity.ok(
+            userService.updateUser(usercode, req).toResponse()
+        )
+    }
+
+    // Update a normal user
+    @PatchMapping("/admin/user/{usercode}")
+    fun updateUserByAdmin(
         @PathVariable usercode: String,
         @Valid @RequestBody req: UpdateUserRequest
     ): ResponseEntity<UserResponse> {
@@ -81,7 +102,7 @@ class UserController(
     }
 
     // Update an admin
-    @PutMapping("/admin/{usercode}")
+    @PatchMapping("/admin/{usercode}")
     fun updateAdmin(
         @PathVariable usercode: String,
         @Valid @RequestBody req: UpdateAdminRequest

@@ -13,8 +13,8 @@ import com.campus.backend.auth.repository.UserRepository
 import com.campus.backend.common.RepositoryCode
 import com.campus.backend.security.enums.IsAdmin
 import com.campus.backend.security.enums.IsSuperAdmin
-import com.campus.backend.security.enums.IsUser
 import com.campus.backend.security.enums.SecurityRole
+import org.springframework.security.access.prepost.PreAuthorize
 import org.springframework.security.crypto.password.PasswordEncoder
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
@@ -26,6 +26,19 @@ class UserService(
     private val userRepository: UserRepository,
     private val passwordEncoder: PasswordEncoder,
 ) {
+
+    @IsAdmin
+    @RepositoryCode
+    fun findAllUsers(): List<UserData> {
+        return userRepository.findAllBySecurityRole(SecurityRole.USER)
+    }
+
+    @IsAdmin
+    @RepositoryCode
+    fun findAllAdmins(): List<UserData> {
+        return userRepository.findAllBySecurityRole(SecurityRole.ADMIN)
+    }
+
     @RepositoryCode
     fun findByUserCode(usercode: String): UserData {
         val data = userRepository.findByUsercodeIgnoreCase(usercode)
@@ -36,12 +49,18 @@ class UserService(
     }
 
     @RepositoryCode
-    fun findByName(username: String): List<UserData> {
-        return userRepository.findAllByFullNameStartingWithIgnoreCase(username)
-            .filter { it.securityRole != SecurityRole.SUPERADMIN }
+    fun findByUserCodeInAll(usercode: String): UserData {
+        val data = userRepository.findByUsercodeIgnoreCase(usercode)
+            ?: throw UserNotFoundException(message = "User $usercode not found")
+        return data
     }
 
-    @IsUser
+    @RepositoryCode
+    fun findByName(username: String): List<UserData> {
+        return userRepository.findAllByFullNameStartingWithIgnoreCase(username)
+            .filter { it.securityRole in setOf(SecurityRole.USER, SecurityRole.ADMIN) }
+    }
+
     @RepositoryCode
     @Transactional
     fun createUser(req: CreateUserRequest): UserData {
@@ -71,7 +90,9 @@ class UserService(
         return userRepository.save(user)
     }
 
-    @IsUser
+    @PreAuthorize(
+        "hasRole('USER') and #usercode == authentication.principal.userCode"
+    )
     @RepositoryCode
     @Transactional
     fun updateUser(usercode: String, req: UpdateUserRequest): UserData {
@@ -104,10 +125,45 @@ class UserService(
         return userRepository.save(existing)
     }
 
+    @IsAdmin
+    @RepositoryCode
+    @Transactional
+    fun updateUserByAdmin(
+        usercode: String, req: UpdateUserRequest
+    ): UserData {
+        val existing = findByUserCode(usercode)
+        if (userRepository.existsByUsercodeAndIdNot(
+                req.usercode ?: existing.usercode, existing.id!!
+            )
+        ) throw UserAlreadyExistsException("User ${req.usercode} already exists")
+
+        req.usercode?.let { existing.usercode = it }
+        req.email?.let {
+            val emailRegNo = it.substringBefore('@').substringAfterLast('.')
+
+            val emailDomain = it.substringAfter('@')
+
+            if (!emailDomain.equals("vitbhopal.ac.in", ignoreCase = true)) {
+                throw EmailInvalidException("Wrong email domain entered")
+            }
+
+            if (!emailRegNo.equals(req.usercode ?: existing.usercode, ignoreCase = true)) {
+                throw RegNoAndUsercodeMismatchException(
+                    "Usercode and Registration number mismatch"
+                )
+            }
+
+            existing.email = it
+        }
+        req.fullName?.let { existing.fullName = it }
+
+        return userRepository.save(existing)
+    }
+
     @RepositoryCode
     @Transactional
     fun updateUserLogin(usercode: String, time: LocalDateTime) {
-        val exising = findByUserCode(usercode)
+        val exising = findByUserCodeInAll(usercode)
         exising.lastLoginAt = time
 
         userRepository.save(exising)

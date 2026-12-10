@@ -44,8 +44,10 @@ class AuthService(
         val token = jwtService.generateToken(authenticatedUser)
 
         // Retrieve complete user information from database
-        val userData = userService.findByUserCode(authenticatedUser.userCode)
+        val userData = userService.findByUserCodeInAll(authenticatedUser.userCode)
+        println("PVITEVE: ${userData.usercode}")
         userService.updateUserLogin(authenticatedUser.userCode, LocalDateTime.now())
+        println("PVITEVE: ${userData.lastLoginAt}")
 
         myLogger.printDebug(
             "User [${authenticatedUser.userCode}] authenticated successfully."

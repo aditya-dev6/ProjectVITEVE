@@ -5,9 +5,9 @@ import com.campus.backend.security.enums.SecurityRole
 import org.springframework.data.jpa.repository.JpaRepository
 
 interface UserRepository : JpaRepository<UserData, Long> {
-    fun findByUsercode(usercode: String): UserData?
+    fun findByUsercodeIgnoreCase(usercode: String): UserData?
 
-    fun existsByUsercode(usercode: String): Boolean
+    fun existsByUsercodeIgnoreCase(usercode: String): Boolean
 
     fun existsByUsercodeAndIdNot(usercode: String, id: Long): Boolean
 
@@ -16,4 +16,6 @@ interface UserRepository : JpaRepository<UserData, Long> {
     fun findAllByFullNameStartingWithIgnoreCase(
         name: String,
     ): List<UserData>
+
+    fun findAllBySecurityRole(user: SecurityRole): List<UserData>
 }
