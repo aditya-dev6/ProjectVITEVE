@@ -1,5 +1,6 @@
 package com.campus.backend.event.data
 
+import com.campus.backend.event.dto.EventResponse
 import jakarta.persistence.*
 import jakarta.validation.constraints.*
 import org.hibernate.annotations.CreationTimestamp
@@ -79,4 +80,22 @@ enum class EventCategory {
 
 enum class EventStatus {
     DRAFT, PUBLISHED, CLOSED, CANCELLED
+}
+
+fun EventData.toResponse(): EventResponse {
+    return EventResponse(
+        id = this.id!!,
+        title = this.eventTitle,
+        description = this.eventDescription,
+        category = this.category.name,
+        venue = this.eventVenue,
+        startAt = this.startAt,
+        endAt = this.endAt,
+        totalCapacity = this.totalCapacity,
+        status = this.status.name,
+        registrationDeadline = this.registrationDeadline,
+        entryFees = this.entryFees,
+        createdAt = this.createdAt,
+        updatedAt = this.updatedAt
+    )
 }

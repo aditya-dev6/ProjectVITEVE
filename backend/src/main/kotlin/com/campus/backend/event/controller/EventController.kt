@@ -1,7 +1,8 @@
 package com.campus.backend.event.controller
 
-import com.campus.backend.event.data.EventData
+import com.campus.backend.event.data.toResponse
 import com.campus.backend.event.dto.CreateEventRequest
+import com.campus.backend.event.dto.EventResponse
 import com.campus.backend.event.dto.UpdateEventRequest
 import com.campus.backend.event.service.EventService
 import com.campus.backend.security.enums.IsAdmin
@@ -26,54 +27,52 @@ class EventController(
     @GetMapping("/{id}")
     fun getEventById(
         @PathVariable @Min(value = 1, message = "Event id must be greater than 0") id: Long
-    ): ResponseEntity<EventData> {
-        return ResponseEntity.ok(eventService.findById(id))
+    ): ResponseEntity<EventResponse> {
+        return ResponseEntity.ok(eventService.findById(id).toResponse())
     }
 
     @GetMapping("/search")
     fun searchEventsByTitle(
         @RequestParam("title") @NotBlank(message = "Search title must not be blank") title: String
-    ): ResponseEntity<List<EventData>> {
-        return ResponseEntity.ok(eventService.findByEventName(title.trim()))
+    ): ResponseEntity<List<EventResponse>> {
+        return ResponseEntity.ok(eventService.findByEventName(title.trim()).map { it.toResponse() })
     }
 
     @GetMapping("/by-category")
     fun getEventsByCategory(
         @RequestParam("category") @NotBlank(message = "Category must not be blank") category: String
-    ): ResponseEntity<List<EventData>> {
-        return ResponseEntity.ok(eventService.findByCategory(category.trim()))
+    ): ResponseEntity<List<EventResponse>> {
+        return ResponseEntity.ok(eventService.findByCategory(category.trim()).map { it.toResponse() })
     }
 
     @GetMapping("/by-date")
     fun getEventsByStartDate(
-        @RequestParam("startDate")
-        @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-        startDate: LocalDate
-    ): ResponseEntity<List<EventData>> {
-        return ResponseEntity.ok(eventService.findByEventStartDate(startDate))
+        @RequestParam("startDate") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) startDate: LocalDate
+    ): ResponseEntity<List<EventResponse>> {
+        return ResponseEntity.ok(eventService.findByEventStartDate(startDate).map { it.toResponse() })
     }
 
     @GetMapping("/by-status")
     fun getEventsByStatus(
         @RequestParam("status") @NotBlank(message = "Status must not be blank") status: String
-    ): ResponseEntity<List<EventData>> {
-        return ResponseEntity.ok(eventService.findByEventStatus(status.trim()))
+    ): ResponseEntity<List<EventResponse>> {
+        return ResponseEntity.ok(eventService.findByEventStatus(status.trim()).map { it.toResponse() })
     }
 
     @GetMapping("/by-fees")
     fun getEventsByEntryFees(
         @RequestParam("fees") @PositiveOrZero(message = "Entry fees cannot be negative") fees: Int
-    ): ResponseEntity<List<EventData>> {
-        return ResponseEntity.ok(eventService.findByEntryFees(fees))
+    ): ResponseEntity<List<EventResponse>> {
+        return ResponseEntity.ok(eventService.findByEntryFees(fees).map { it.toResponse() })
     }
 
     @IsAdmin
     @PostMapping
     fun createEvent(
         @Valid @RequestBody request: CreateEventRequest
-    ): ResponseEntity<EventData> {
+    ): ResponseEntity<EventResponse> {
         val created = eventService.createEvent(request)
-        return ResponseEntity.status(HttpStatus.CREATED).body(created)
+        return ResponseEntity.status(HttpStatus.CREATED).body(created.toResponse())
     }
 
     @IsAdmin
@@ -81,8 +80,8 @@ class EventController(
     fun updateEvent(
         @PathVariable @Min(value = 1, message = "Event id must be greater than 0") id: Long,
         @Valid @RequestBody request: UpdateEventRequest
-    ): ResponseEntity<EventData> {
-        return ResponseEntity.ok(eventService.updateEvent(id, request))
+    ): ResponseEntity<EventResponse> {
+        return ResponseEntity.ok(eventService.updateEvent(id, request).toResponse())
     }
 
     @IsAdmin

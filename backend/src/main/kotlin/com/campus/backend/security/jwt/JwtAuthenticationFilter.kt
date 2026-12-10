@@ -41,7 +41,7 @@ class JwtAuthenticationFilter(
             if (jwtService.isJwtTokenValid(claims)) {
                 val userId = jwtService.extractUserId(claims)
                 val userCode = jwtService.extractUserCode(claims)
-                val fullName = claims.get("fullname", String::class.java)
+                val fullname = claims.get("fullname", String::class.java)
                 val roleName = jwtService.extractRoleString(claims).removePrefix("ROLE_")
                 val securityRole = SecurityRole.valueOf(roleName)
 
@@ -49,7 +49,7 @@ class JwtAuthenticationFilter(
                 val userPrincipal = AuthenticatedUser(
                     userId = userId,
                     userCode = userCode,
-                    fullName = fullName,
+                    fullname = fullname,
                     securityRole = securityRole
                 )
 

@@ -1,6 +1,5 @@
 package com.campus.backend.auth.dto
 
-import com.campus.backend.security.enums.SecurityRole
 import jakarta.validation.constraints.Email
 import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.NotNull
@@ -14,13 +13,11 @@ data class CreateAdminRequest(
     @field:Size(
         message = "Full Name is of invalid size",
         max = 100,
-    ) @field:NotBlank(message = "Full Name cannot be blank") val fullName: String,
+    ) @field:NotBlank(message = "Full Name cannot be blank") val fullname: String,
 
     @field:Email(message = "Invalid Email provided") @field:NotNull(message = "Email cannot be null") @field:NotBlank(
         message = "Email cannot be blank"
     ) val email: String,
-
-    @field:NotNull("Role cannot be null") val role: SecurityRole = SecurityRole.ADMIN,
 
     @field:NotBlank(message = "Password cannot be blank") @field:Size(
         min = 8, message = "Password must be at least 8 characters long"

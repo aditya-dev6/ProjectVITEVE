@@ -15,7 +15,7 @@ data class UpdateAdminRequest(
         max = 100,
         message = "Full Name cannot exceed 100 characters"
     )
-    val fullName: String? = null,
+    val fullname: String? = null,
 
     @field:Email(message = "Invalid Email provided")
     val email: String? = null

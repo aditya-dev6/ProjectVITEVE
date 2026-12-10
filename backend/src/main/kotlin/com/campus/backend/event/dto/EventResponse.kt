@@ -1,6 +1,5 @@
 package com.campus.backend.event.dto
 
-import com.campus.backend.event.data.EventStatus
 import java.time.LocalDateTime
 
 data class EventResponse(
@@ -12,7 +11,7 @@ data class EventResponse(
     val startAt: LocalDateTime,
     val endAt: LocalDateTime,
     val totalCapacity: Int,
-    val status: EventStatus,
+    val status: String,
     val registrationDeadline: LocalDateTime,
     val entryFees: Int,
     val createdAt: LocalDateTime,

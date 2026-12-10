@@ -13,7 +13,7 @@ data class CreateUserRequest(
     @field:Size(
         message = "Full Name is of invalid size",
         max = 100,
-    ) @field:NotBlank(message = "Full Name cannot be blank") val fullName: String,
+    ) @field:NotBlank(message = "Full Name cannot be blank") val fullname: String,
 
     @field:Email(message = "Invalid Email provided") @field:NotNull(message = "Email cannot be null") @field:NotBlank(
         message = "Email cannot be blank"

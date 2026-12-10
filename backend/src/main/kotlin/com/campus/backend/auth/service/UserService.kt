@@ -79,7 +79,7 @@ class UserService(
         )
 
         val user = UserData(
-            fullName = req.fullName,
+            fullName = req.fullname,
             email = req.email,
             passwordHash = passwordEncoder.encode(req.password)!!,
             securityRole = SecurityRole.USER,
@@ -119,7 +119,7 @@ class UserService(
 
             existing.email = it
         }
-        req.fullName?.let { existing.fullName = it }
+        req.fullname?.let { existing.fullName = it }
 
         return userRepository.save(existing)
     }
@@ -154,7 +154,7 @@ class UserService(
 
             existing.email = it
         }
-        req.fullName?.let { existing.fullName = it }
+        req.fullname?.let { existing.fullName = it }
 
         return userRepository.save(existing)
     }
@@ -192,7 +192,7 @@ class UserService(
             passwordHash = passwordEncoder.encode(req.password)!!,
             securityRole = SecurityRole.ADMIN,
             usercode = req.usercode,
-            fullName = req.fullName,
+            fullName = req.fullname,
             email = req.email,
         )
 
@@ -229,7 +229,7 @@ class UserService(
 
             existing.email = it
         }
-        req.fullName?.let { existing.fullName = it }
+        req.fullname?.let { existing.fullName = it }
 
         return userRepository.save(existing)
     }

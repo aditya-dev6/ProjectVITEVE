@@ -13,7 +13,7 @@ fun EventData.toResponse(): EventResponse {
         startAt = this.startAt,
         endAt = this.endAt,
         totalCapacity = this.totalCapacity,
-        status = this.status,
+        status = this.status.name,
         registrationDeadline = this.registrationDeadline,
         entryFees = this.entryFees,
         createdAt = this.createdAt,
