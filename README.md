@@ -126,3 +126,10 @@ Open `http://localhost:5173` in your browser. Vite proxies `/api` requests to `h
 5. **Access Control & Route Protection:**
     - Verify unauthenticated visitors are redirected to `/login` and standard `USER` accounts cannot access
       organiser/admin management routes or endpoints (`401`/`403` or redirect to `/events`).
+
+
+## Video Demonstration
+https://drive.google.com/file/d/19E4REACWdXlpVZtwvW3Chq909GEcXqzj/view?usp=sharing
+
+
+
