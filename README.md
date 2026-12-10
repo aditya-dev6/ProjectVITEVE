@@ -97,13 +97,31 @@ Open `http://localhost:5173` in your browser. Vite proxies `/api` requests to `h
 | Open Source Contribution Meetup | `SEMINAR`   | `PUBLISHED` | Conference Room 1  | 50       |
 | Upcoming Draft Fest Planning    | `WORKSHOP`  | `DRAFT`     | Main Ground        | 120      |
 
+####CSV Copy-Paste
+```csv
+id,category,created_at,end_at,entry_fees,description,title,venue,registration_deadline,start_at,status,total_capacity,updated_at
+5,WORKSHOP,2026-12-10 20:00:26.000000,2026-12-14 09:00:00.000000,200,Workshop Event,Cloud & Kotlin Kickoff,Auditorium Block A,2026-12-11 23:59:59.000000,2026-12-14 11:00:00.000000,PUBLISHED,60,2026-12-10 20:01:19.000000
+6,SEMINAR,2026-12-10 20:00:26.000000,2026-12-14 09:00:00.000000,200,Seminar,System Design & APIs Talk,Seminar Hall 2,2026-12-11 23:59:59.000000,2026-12-14 11:00:00.000000,PUBLISHED,100,2026-12-10 20:01:19.000000
+7,HACKATHON,2026-12-10 20:00:26.000000,2026-12-14 09:00:00.000000,50,Hackathon,Campus Hackathon Briefing,Lab 304,2026-12-11 23:59:59.000000,2026-12-14 11:00:00.000000,PUBLISHED,40,2026-12-10 20:01:19.000000
+8,WORKSHOP,2026-12-10 20:00:26.000000,2026-12-14 09:00:00.000000,150,Workshop Event,UI/UX Design Sprint,Design Studio,2026-12-11 23:59:59.000000,2026-12-14 11:00:00.000000,PUBLISHED,35,2026-12-10 20:01:19.000000
+9,SEMINAR,2026-12-10 20:00:26.000000,2026-12-14 09:00:00.000000,0,Seminar,Open Source Contribution Meetup,Conference Room 1,2026-12-11 23:59:59.000000,2026-12-14 11:00:00.000000,PUBLISHED,50,2026-12-10 20:01:19.000000
+10,WORKSHOP,2026-12-10 20:00:26.000000,2026-12-14 09:00:00.000000,0,Workshop Event,Upcoming Draft Fest Planning,Main Ground,2026-12-11 23:59:59.000000,2026-12-14 11:00:00.000000,DRAFT,120,2026-12-10 20:01:19.000000
+```
+
 ### Demo Accounts
 
 | Role                                           | Usercode     | Email                          | Password                  | Expected Landing / Access                                           |
 |:-----------------------------------------------|:-------------|:-------------------------------|:--------------------------|:--------------------------------------------------------------------|
 | **Student (`USER`)**                           | `26BCE10847` | `aditya.26bce10847@vitbhopal.ac.in` | `26bce10847` | `/events` (browse, register, cancel)                                |
 | **Admin (`ADMIN`)** | `23BCE10589`   | `mayank.23BCE10589@vitbhopal.ac.in`   | `23bce10589`   | `/admin` (create/edit/publish events, manage users & registrations) |
-| **SuperAdmin (`SUPERADMIN`)** | `SUPERADMIN`   | `null.null@vitbhopal.ac.in`   | `superAdmin!@#mrm#@!`   | `/admin` (create/edit/publish events, manage users & registrations) |
+| **SuperAdmin (`SUPERADMIN`)** | `SUPERADMIN`   | `null@null.com`   | `superAdmin!@#mrm#@!`   | `/admin` (create/edit/publish events, manage users & registrations) |
+
+```csv
+id,created_at,email,full_name,last_login,password_hash,security_role,updated_at,usercode
+1,2026-12-10 02:26:00.216952,null@null.com,Super Admin,2026-12-10 02:48:04.673513,{bcrypt}$2a$10$BeNGu8sinX.TUu290GL5cesZ8yl0FpMWHG2dF5PVTdyI0V6oGAUCe,SUPERADMIN,2026-12-10 02:48:04.703541,SUPERADMIN
+3,2026-12-10 10:18:48.213723,mayank.23bce10589@vitbhopal.ac.in,Mayank Sharma,,{bcrypt}$2a$10$BVGxlVKRiq3rB1A7pgn81uy2MdTJH0tUbFL93QFlWbZlli.PnsGai,ADMIN,2026-12-10 10:18:48.213723,23bce10589
+2,2026-12-10 02:49:11.405132,aditya.26bce10847@vitbhopal.ac.in,Aditya Kumar,2026-12-10 02:52:10.414131,{bcrypt}$2a$10$gYJjQN3P2U02bXGPm0WPQuvGrdTP8Nho.UnJc0c2iQ8iAGlQFAEbC,USER,2026-12-10 10:38:26.899368,26bce10847
+```
 
 ---
 
