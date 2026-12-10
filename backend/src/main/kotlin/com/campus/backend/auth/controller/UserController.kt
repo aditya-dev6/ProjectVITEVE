@@ -42,13 +42,11 @@ class UserController(
     // Search users by name
     @GetMapping("/search")
     fun findByName(
-        @RequestParam @NotBlank
-        @Size(max = 100) name: String
+        @RequestParam @NotBlank @Size(max = 100) name: String
     ): ResponseEntity<List<UserResponse>> {
 
         return ResponseEntity.ok(
-            userService.findByName(name).map { it.toResponse() }
-        )
+            userService.findByName(name).map { it.toResponse() })
     }
 
     // Create a normal user
@@ -59,16 +57,13 @@ class UserController(
 
         val user = userService.createUser(req)
 
-        return ResponseEntity
-            .status(HttpStatus.CREATED)
-            .body(user.toResponse())
+        return ResponseEntity.status(HttpStatus.CREATED).body(user.toResponse())
     }
 
     // Update own
     @PatchMapping("/{usercode}")
     fun updateUser(
-        @PathVariable usercode: String,
-        @Valid @RequestBody req: UpdateUserRequest
+        @PathVariable usercode: String, @Valid @RequestBody req: UpdateUserRequest
     ): ResponseEntity<UserResponse> {
 
         return ResponseEntity.ok(
@@ -76,11 +71,20 @@ class UserController(
         )
     }
 
+    // Update user's password
+    @PatchMapping("/update-password/{usercode}")
+    fun updatePasswordUser(
+        @PathVariable usercode: String, @Valid @RequestBody req: ChangePasswordRequest
+    ): ResponseEntity<UserResponse> {
+        return ResponseEntity.ok(
+            userService.updateUserPassword(usercode, req).toResponse()
+        )
+    }
+
     // Update a normal user
     @PatchMapping("/admin/user/{usercode}")
     fun updateUserByAdmin(
-        @PathVariable usercode: String,
-        @Valid @RequestBody req: UpdateUserRequest
+        @PathVariable usercode: String, @Valid @RequestBody req: UpdateUserRequest
     ): ResponseEntity<UserResponse> {
 
         return ResponseEntity.ok(
@@ -96,16 +100,13 @@ class UserController(
 
         val admin = userService.createAdmin(req)
 
-        return ResponseEntity
-            .status(HttpStatus.CREATED)
-            .body(admin.toResponse())
+        return ResponseEntity.status(HttpStatus.CREATED).body(admin.toResponse())
     }
 
     // Update an admin
     @PatchMapping("/admin/{usercode}")
     fun updateAdmin(
-        @PathVariable usercode: String,
-        @Valid @RequestBody req: UpdateAdminRequest
+        @PathVariable usercode: String, @Valid @RequestBody req: UpdateAdminRequest
     ): ResponseEntity<UserResponse> {
 
         return ResponseEntity.ok(

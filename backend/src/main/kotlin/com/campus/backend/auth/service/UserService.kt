@@ -1,10 +1,7 @@
 package com.campus.backend.auth.service
 
 import com.campus.backend.auth.data.UserData
-import com.campus.backend.auth.dto.CreateAdminRequest
-import com.campus.backend.auth.dto.CreateUserRequest
-import com.campus.backend.auth.dto.UpdateAdminRequest
-import com.campus.backend.auth.dto.UpdateUserRequest
+import com.campus.backend.auth.dto.*
 import com.campus.backend.auth.exceptions.EmailInvalidException
 import com.campus.backend.auth.exceptions.RegNoAndUsercodeMismatchException
 import com.campus.backend.auth.exceptions.UserAlreadyExistsException
@@ -14,10 +11,12 @@ import com.campus.backend.common.RepositoryCode
 import com.campus.backend.security.enums.IsAdmin
 import com.campus.backend.security.enums.IsSuperAdmin
 import com.campus.backend.security.enums.SecurityRole
+import org.springframework.http.HttpStatus
 import org.springframework.security.access.prepost.PreAuthorize
 import org.springframework.security.crypto.password.PasswordEncoder
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
+import org.springframework.web.server.ResponseStatusException
 import java.time.LocalDateTime
 
 @Transactional(readOnly = true)
@@ -247,5 +246,19 @@ class UserService(
     @Transactional
     fun deleteAdmin(adminUsercode: String) {
         userRepository.delete(findByUserCode(adminUsercode))
+    }
+
+    @RepositoryCode
+    @Transactional
+    fun updateUserPassword(usercode: String, req: ChangePasswordRequest): UserData {
+        val user = findByUserCode(usercode)
+
+        if (!passwordEncoder.matches(req.currentPassword, user.passwordHash)) {
+            throw ResponseStatusException(HttpStatus.FORBIDDEN, "Current password is incorrect")
+        }
+
+        user.passwordHash = passwordEncoder.encode(req.newPassword)!!
+
+        return userRepository.save(user)
     }
 }
