@@ -54,8 +54,9 @@ class EventData(
     @Column(name = "status", nullable = false)
     var status: EventStatus,
 
-    @Column(name = "registration_deadline")
-    var registrationDeadline: LocalDateTime? = null,
+    @NotNull(message = "Registration deadline cannot be null")
+    @Column(name = "registration_deadline", nullable = false)
+    var registrationDeadline: LocalDateTime,
 
     @field:PositiveOrZero(message = "Entry fees cannot be negative")
     @Column(name = "entry_fees", nullable = false)
