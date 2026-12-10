@@ -86,8 +86,6 @@ Open `http://localhost:5173` in your browser. Vite proxies `/api` requests to `h
 
 ## Sample Data & Demo Accounts
 
-> Replace these placeholder credentials with the actual seeded records in your database/seeder before submission.
-
 ### Seeded Sample Events (5+ Events)
 
 | Title                           | Category    | Status      | Venue              | Capacity |
@@ -103,8 +101,9 @@ Open `http://localhost:5173` in your browser. Vite proxies `/api` requests to `h
 
 | Role                                           | Usercode     | Email                          | Password                  | Expected Landing / Access                                           |
 |:-----------------------------------------------|:-------------|:-------------------------------|:--------------------------|:--------------------------------------------------------------------|
-| **Student (`USER`)**                           | `26BCE10847` | `student.demo@vitbhopal.ac.in` | `<demo-student-password>` | `/events` (browse, register, cancel)                                |
-| **Organiser / Admin (`ADMIN` / `SUPERADMIN`)** | `ADMIN001`   | `admin.demo@vitbhopal.ac.in`   | `<demo-admin-password>`   | `/admin` (create/edit/publish events, manage users & registrations) |
+| **Student (`USER`)**                           | `26BCE10847` | `aditya.26bce10847@vitbhopal.ac.in` | `26bce10847` | `/events` (browse, register, cancel)                                |
+| **Admin (`ADMIN`)** | `23BCE10589`   | `mayank.23BCE10589@vitbhopal.ac.in`   | `23bce10589`   | `/admin` (create/edit/publish events, manage users & registrations) |
+| **SuperAdmin (`SUPERADMIN`)** | `SUPERADMIN`   | `null.null@vitbhopal.ac.in`   | `superAdmin!@#mrm#@!`   | `/admin` (create/edit/publish events, manage users & registrations) |
 
 ---
 
